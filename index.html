@@ -1,3 +1,4 @@
+```
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6c945"><meta name="description" content="Drop an unpopular opinion. Debate strangers. Vote. Get Tommy’s verdict in 21 minutes."><title>Tommy Court — The Internet Debate Arena</title><style>
 :root{--ink:#171717;--paper:#fffdf7;--yellow:#f6c945;--red:#f16a52;--blue:#cce9ee;--muted:#77736a;--line:#e7dfd0;--green:#cce9c8;--purple:#d9cffc}
 *{box-sizing:border-box}
@@ -200,7 +201,7 @@ async function apiRequest(method,action,payload={},query={}){
   if(!response.ok||data.error)throw new Error(data.error||`Request failed (${response.status})`);
   return data;
 }
-function mapCase(c){return {...c,createdAt:new Date(c.createdAt).getTime(),expiresAt:new Date(c.expiresAt).getTime(),votes:c.votes||{},comments:(c.comments||[]).map(x=>({text:x.text,time:new Date(x.time).getTime()}))}}
+function mapCase(c){return {...c,alias:c.alias||"Mysterious Witness",createdAt:new Date(c.createdAt).getTime(),expiresAt:new Date(c.expiresAt).getTime(),votes:c.votes||{},comments:(c.comments||[]).map(x=>({text:x.text,alias:x.alias||"Mysterious Witness",time:new Date(x.time).getTime()}))}}
 async function migrateLegacyCases(){
   if(localStorage.getItem(MIGRATION_KEY)==='done')return;
   let oldCases=[],oldVotes={};
@@ -269,3 +270,4 @@ document.querySelector('#quote').textContent=quotes[new Date().getDate()%quotes.
 </script>
 
 </script></body></html>
+```

@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6c945"><meta name="description" content="Drop an unpopular opinion. Debate strangers. Vote. Get Tommy’s verdict in 21 minutes."><title>Tommy Court — The Internet Debate Arena</title><style>
+:root{--ink:#171717;--paper:#fffdf7;--yellow:#f6c945;--red:#f16a52;--blue:#cce9ee;--muted:#77736a;--line:#e7dfd0;--green:#cce9c8;--purple:#d9cffc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f1e8;color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(246,201,69,.96);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:1000;font-size:32px;letter-spacing:-2.5px;line-height:1}
+.brand span{background:var(--ink);color:var(--yellow);padding:1px 8px 4px;border-radius:8px;display:inline-block;transform:rotate(-5deg);margin-left:2px}
+.navtag{font-size:10px;font-weight:950;letter-spacing:1.5px;text-transform:uppercase}
+.btn{border:2px solid var(--ink);border-radius:999px;background:var(--paper);padding:11px 17px;font-size:12px;font-weight:950;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.primary{background:var(--yellow)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:26px;align-items:center;padding:44px 0 27px}
+.eyebrow{text-transform:uppercase;font-size:10px;letter-spacing:2px;font-weight:1000;display:inline-flex;gap:8px;align-items:center}
+.eyebrow:before{content:"";width:8px;height:8px;background:var(--red);border-radius:50%;box-shadow:0 0 0 4px #f16a5225}
+.hero h1{font-size:clamp(44px,7vw,82px);line-height:.91;letter-spacing:-5px;margin:13px 0 16px;max-width:800px}
+.hero h1 em{font-style:normal;color:#c34c36}
+.hero p{max-width:640px;color:#575249;margin:0;font-size:16px}
+.mascot{background:var(--blue);border:2.5px solid var(--ink);border-radius:25px;padding:18px;text-align:center;box-shadow:6px 6px 0 var(--ink);transform:rotate(2deg)}
+.dog{font-size:78px;line-height:1.1;filter:drop-shadow(2px 3px 0 #17171722)}
+.mascot b{display:block;font-size:18px;letter-spacing:-.5px}
+.mascot small{display:block;color:#46433e;font-size:12px;margin-top:3px}
+.manifesto{background:var(--ink);color:white;border-radius:15px;padding:14px 18px;margin:0 0 27px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:4px 4px 0 #d9cda9}
+.manifesto strong{color:var(--yellow);font-size:13px;letter-spacing:1px}
+.manifesto span{font-size:12px;color:#e4e0d8}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:22px;padding-bottom:55px;align-items:start}
+.panel,.case,.side{background:var(--paper);border:2px solid var(--ink);border-radius:17px;box-shadow:3px 4px 0 var(--ink)}
+.panel{padding:19px;margin-bottom:22px}
+.panel h2{margin:0 0 5px;font-size:21px;letter-spacing:-.8px}
+.panel .sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+.field{width:100%;border:2px solid var(--line);border-radius:11px;background:white;padding:12px 13px;outline:none}
+.field:focus{border-color:var(--ink);box-shadow:0 0 0 3px #f6c94566}
+textarea.field{min-height:88px;resize:vertical;margin-top:9px}
+.formrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:9px}
+.hint{font-size:11px;color:var(--muted);margin:9px 0 0}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:25px 0 10px}
+.sectionhead h2{font-size:26px;margin:0;letter-spacing:-1.2px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 2px 15px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);padding:8px 13px;font-size:11px;font-weight:950;white-space:nowrap;transition:background .15s,color .15s}
+.tab.active,.tab:hover{background:var(--ink);color:white}
+.case{padding:18px;margin-bottom:16px;transition:transform .16s,box-shadow .16s}
+.case:hover{transform:translateY(-2px);box-shadow:5px 6px 0 var(--ink)}
+.casehead{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;color:var(--muted);font-weight:950;text-transform:uppercase;letter-spacing:.4px}
+.tag{background:#f0e6d4;padding:5px 9px;border-radius:999px;color:#514b40}
+.case h3{font-size:22px;line-height:1.18;margin:13px 0 7px;letter-spacing:-.8px}
+.case p{color:#514d45;margin:0 0 13px;white-space:pre-wrap}
+.timerrow{display:flex;align-items:center;justify-content:space-between;background:#fff3c9;border:1.5px dashed var(--ink);border-radius:11px;padding:10px 12px;margin:13px 0}
+.timerlabel{font-size:10px;font-weight:950;text-transform:uppercase;letter-spacing:1px}
+.timer{font-weight:1000;font-size:20px;font-variant-numeric:tabular-nums}
+.timer.done{color:#27813b}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1.5px solid var(--ink);background:white;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:900;transition:all .15s}
+.choice:hover{background:#fff1bd;transform:translateY(-1px)}
+.choice.selected{background:var(--green)}
+.choice:disabled{opacity:.78;cursor:default}
+.results{display:grid;gap:8px;margin:14px 0}
+.resultline{display:flex;justify-content:space-between;font-size:11px;font-weight:850}
+.bar{height:9px;background:#e9e4d9;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{height:100%;display:block;background:var(--red);border-radius:99px}
+.verdict{border:2px solid var(--ink);border-radius:12px;background:var(--yellow);padding:13px;margin-top:12px}
+.verdict small{font-size:9px;font-weight:1000;letter-spacing:1.2px}
+.verdict b{display:block;font-size:18px;margin:4px 0}
+.verdict em{font-size:12px;font-weight:750}
+.tommyverdict{background:var(--blue)}
+.casefoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px;margin-top:13px}
+.textbtn{border:0;background:transparent;text-decoration:underline;font-size:11px;font-weight:950;padding:5px}
+.comments{display:none;border-top:1px dashed var(--line);margin-top:11px;padding-top:11px}
+.comments.open{display:block}
+.comment{font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);white-space:pre-wrap}
+.commentform{display:flex;gap:7px;margin-top:10px}
+.commentform input{min-width:0;flex:1}
+.side{padding:16px;margin-bottom:15px}
+.side h3{font-size:16px;margin:0 0 9px;letter-spacing:-.3px}
+.quote{background:var(--yellow);border:2px solid var(--ink);border-radius:11px;padding:13px;font-weight:950;transform:rotate(-1deg);font-size:14px}
+.side p,.side li{font-size:11px;color:#57534b}
+.side ul{padding-left:17px;margin-bottom:0}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:12px}
+.footer{text-align:center;color:#777;font-size:10px;padding:27px 0 42px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 17px;border-radius:999px;font-size:12px;z-index:20;display:none;max-width:90vw;box-shadow:0 5px 20px #0003}
+.empty{text-align:center;color:#777;padding:35px 18px;background:#fffdf7;border:2px dashed #d8cfbd;border-radius:15px}
+@media(max-width:760px){
+ .wrap{padding:0 14px}.nav{height:64px}.hero{grid-template-columns:1fr;padding:30px 0 22px;gap:17px}.hero h1{font-size:clamp(43px,12vw,65px);letter-spacing:-3.5px}.mascot{display:flex;align-items:center;justify-content:center;gap:12px;transform:none;padding:9px}.dog{font-size:48px}.mascot div:last-child{text-align:left}
+ .columns{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:11px}.side{margin:0}.navtag{display:none}.formrow{grid-template-columns:1fr}.formrow button{width:100%}.manifesto{align-items:flex-start;flex-direction:column;gap:4px}.panel{padding:15px}
+}
+@media(max-width:460px){.sidebar{grid-template-columns:1fr}.sectionhead h2{font-size:23px}.case{padding:14px}.case h3{font-size:20px}.nav .btn{padding:9px 12px;font-size:11px}.brand{font-size:29px}}
+</style></head><body>
+
+<header><div class="wrap nav">
+  <div class="brand">TOMMY<span>!</span></div>
+  <div class="navtag">THE INTERNET'S DEBATE ARENA · 21-MINUTE DEBATES</div>
+  <button class="btn primary" onclick="document.querySelector('#caseTitle').focus()">+ Drop a hot take</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Unpopular opinions welcome · Common sense optional</div>
+      <h1>YOUR TAKE IS HOT.<br><em>YOUR LOGIC IS ON TRIAL.</em></h1>
+      <p>Got an opinion the group chat can't handle? Drop it here. Strangers will agree, disagree, overthink it — and Tommy will deliver a verdict. No sign-up. No VIP opinions. Just internet nonsense with a timer.</p>
+    </div>
+    <div class="mascot"><div class="dog">🐶</div><div><b>Tommy says:</b><small>“Bold opinion. Shame about the evidence.”</small></div></div>
+  </section>
+  <div class="manifesto"><strong>21 MINUTES. ONE INTERNET MELTDOWN.</strong><span>Bring your hottest take. Leave your fragile ego at the door.</span></div>
+  <div class="columns">
+    <section>
+      <div class="panel" id="submitPanel">
+        <h2>🔥 Drop your unpopular opinion</h2>
+        <p class="sub">Make it spicy, make it clear. Tommy has snacks and questions.</p>
+        <form id="caseForm">
+          <input class="field" id="caseTitle" maxlength="110" placeholder="e.g. Being busy isn't the same as being productive." required>
+          <textarea class="field" id="caseBody" maxlength="700" placeholder="Defend your take. Give strangers something to argue with. No personal info, private details or targeting individuals."></textarea>
+          <div class="formrow">
+            <select class="field" id="category">
+              <option>Unpopular opinion</option>
+              <option>Overrated or underrated</option>
+              <option>Double standard</option>
+              <option>Everyday hypocrisy</option>
+              <option>Meme court</option>
+            </select>
+            <button class="btn primary" type="submit">Launch the debate ↗</button>
+          </div>
+          <p class="hint">Anonymous by default · One vote per debate in this browser · 21-minute debate window.</p>
+        </form>
+      </div>
+      <div class="sectionhead"><h2>The latest arguments ↘</h2><span class="hint" id="caseCount"></span></div>
+      <div class="tabs" id="filters">
+        <button class="tab active" data-filter="All">Everything</button>
+        <button class="tab" data-filter="Unpopular opinion">Hot takes</button>
+        <button class="tab" data-filter="Overrated or underrated">Overrated</button>
+        <button class="tab" data-filter="Double standard">Double standards</button>
+        <button class="tab" data-filter="Everyday hypocrisy">Hypocrisy</button>
+        <button class="tab" data-filter="Meme court">Internet culture</button>
+      </div>
+      <div id="feed"></div>
+    </section>
+    <aside class="sidebar">
+      <div class="side"><h3>🔥 TOMMY’S ROAST OF THE DAY</h3><div class="quote" id="quote">“Your confidence has arrived. The evidence is still looking for parking.”</div><p>Fresh daily nonsense, served with absolutely no garnish.</p></div>
+      <div class="side"><h3>How this circus works</h3><ul><li>Drop an opinion anonymously.</li><li>The internet gets 21 minutes to react.</li><li>Vote and leave your argument.</li><li>Voting closes. Results are revealed.</li><li>Tommy gives an independent verdict after 21 minutes.</li></ul></div>
+      <div class="side"><h3>House rules</h3><p>Roast the opinion, not the person. No doxxing, threats, hate, spam or identifying details. Community votes are opinions, not objective facts. Tommy is a dog, not a lawyer.</p></div>
+      <div class="side"><h3>Today's court stats</h3><div class="stat"><span>Debates shown</span><b id="statCases">—</b></div><div class="stat"><span>Votes cast</span><b id="statVotes">—</b></div><div class="stat"><span>Verdicts delivered</span><b id="statDone">—</b></div><p id="backendStatus"><b>Connecting:</b> loading the shared Tommy Court database…</p></div>
+    </aside>
+  </div>
+  <footer class="footer">TOMMY COURT © 2026 · ONE INTERNET. MANY OPINIONS. QUESTIONABLE LOGIC.<br>For entertainment and discussion. Community verdicts are opinions, not legal findings or objective facts.</footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const DURATION=21*60*1000;
+const SUPABASE_URL='https://imcmdmhnenmgcdzlkdlz.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Be_rnDpbx5GlhPjsb_h2DA_ewL945Hd';
+const API_URL=SUPABASE_URL+'/functions/v1/tommy-api';
+const LEGACY_CASES_KEY='tommy_court_cases_v2';
+const LEGACY_VOTES_KEY='tommy_court_votes_v2';
+const VISITOR_KEY='tommy_court_visitor_id_v1';
+const MIGRATION_KEY='tommy_court_legacy_migration_v1';
+const now=()=>Date.now();
+function makeVisitorId(){
+  let id=localStorage.getItem(VISITOR_KEY);
+  if(!id){ id=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+now().toString(36)); localStorage.setItem(VISITOR_KEY,id); }
+  return id;
+}
+const visitorId=makeVisitorId();
+let cases=[],filter='All',loading=true,apiError='',refreshInProgress=false;
+let openComments=new Set();
+const quotes=[
+'“Your confidence has arrived. The evidence is still looking for parking.”',
+'“That opinion has main-character energy and background-character research.”',
+'“I would agree, but then we would both be wrong.”',
+'“Your argument is loading. Please do not turn off the common sense.”',
+'“The take is spicy. The logic is room temperature.”',
+'“Somewhere, a perfectly good fact just got ignored.”',
+'“That is certainly one way to use the internet.”',
+'“Your point has potential. Unfortunately, it has gone missing.”',
+'“The confidence is impressive. The receipts are on annual leave.”',
+'“Tommy has reviewed the evidence. Tommy requests a second biscuit.”',
+'“A bold claim. Did the facts get invited?”',
+'“This debate has two sides and somehow three wrong turns.”',
+'“Your logic called. It wants to renegotiate the terms.”',
+'“I have seen stronger arguments in a sandwich queue.”'
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const votes=c=>Object.values(c.votes||{}).reduce((a,b)=>a+Number(b||0),0);
+const closed=c=>c.status==='closed'||now()>=c.expiresAt;
+const fmt=ms=>{let s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const voteOptions=c=>['Agree','Disagree'];
+function outcome(c){let e=Object.entries(c.votes||{}).sort((a,b)=>b[1]-a[1]);if(!e.length||!e[0][1])return 'The jury went for snacks. No votes.';let t=e.filter(x=>x[1]===e[0][1]);return t.length>1?'The jury is split: '+t.map(x=>x[0]).join(' / '):e[0][0]}
+function quoteFor(c){return c.quote|| (c.category==='Double standard'||c.category==='Everyday hypocrisy'?'“Same behaviour. Different excuses. Tommy has questions.”':c.category==='Overrated or underrated'?'“The price tag is loud. The value is on mute.”':'“The internet has spoken. Tommy is pretending to be surprised.”')}
+function toast(s){let e=document.querySelector('#toast');e.textContent=s;e.style.display='block';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>e.style.display='none',2800)}
+function statusText(text,isError=false){const el=document.querySelector('#backendStatus');if(!el)return;el.innerHTML=`<b>${isError?'Connection issue:':'Shared community:'}</b> ${esc(text)}`;el.style.color=isError?'#a33':'inherit';}
+async function apiRequest(method,action,payload={},query={}){
+  const url=new URL(API_URL);
+  if(method==='GET'){url.searchParams.set('action',action);for(const [k,v] of Object.entries(query))url.searchParams.set(k,String(v));}
+  const headers={'apikey':SUPABASE_PUBLISHABLE_KEY};
+  const init={method,headers};
+  if(method==='POST'){headers['Content-Type']='application/json';init.body=JSON.stringify({...payload,action,visitorId});}
+  const response=await fetch(url.toString(),init);
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok||data.error)throw new Error(data.error||`Request failed (${response.status})`);
+  return data;
+}
+function mapCase(c){return {...c,createdAt:new Date(c.createdAt).getTime(),expiresAt:new Date(c.expiresAt).getTime(),votes:c.votes||{},comments:(c.comments||[]).map(x=>({text:x.text,time:new Date(x.time).getTime()}))}}
+async function migrateLegacyCases(){
+  if(localStorage.getItem(MIGRATION_KEY)==='done')return;
+  let oldCases=[],oldVotes={};
+  try{oldCases=JSON.parse(localStorage.getItem(LEGACY_CASES_KEY)||'[]')||[];oldVotes=JSON.parse(localStorage.getItem(LEGACY_VOTES_KEY)||'{}')||{};}catch{return;}
+  // Migrate only cases created by the visitor, never the prototype's sample/demo cards.
+  const personalCases=oldCases.filter(c=>c&&c.id&&!String(c.id).startsWith('demo')&&c.title);
+  const migrationMap=JSON.parse(localStorage.getItem(MIGRATION_KEY+'_map')||'{}');
+  for(const oldCase of personalCases){
+    let serverId=migrationMap[oldCase.id];
+    if(!serverId){
+      const created=await apiRequest('POST','create_case',{title:String(oldCase.title).slice(0,110),body:String(oldCase.body||'').slice(0,700),category:oldCase.category});
+      serverId=created.caseId;migrationMap[oldCase.id]=serverId;
+      localStorage.setItem(MIGRATION_KEY+'_map',JSON.stringify(migrationMap));
+    }
+    const oldVote=oldVotes[oldCase.id];
+    if(oldVote){
+      try{await apiRequest('POST','vote',{caseId:serverId,choice:oldVote});}catch(err){if(!String(err.message).toLowerCase().includes('already voted'))throw err;}
+    }
+    // Comments from the prototype were local-only. They are intentionally not bulk-imported
+    // because there is no reliable idempotency marker for old comment records.
+  }
+  localStorage.setItem(MIGRATION_KEY,'done');
+}
+async function refreshFeed(showFailure=true){
+  if(refreshInProgress)return;refreshInProgress=true;
+  try{
+    const data=await apiRequest('GET','feed',{}, {visitor:visitorId});
+    cases=(data.cases||[]).map(mapCase);
+    apiError='';loading=false;
+    statusText('Connected to the shared Tommy Court database.');
+    render();
+  }catch(err){
+    apiError=err.message;loading=false;
+    statusText(err.message,true);
+    if(showFailure)toast('Could not load the shared court. '+err.message);
+    render();
+  }finally{refreshInProgress=false;}
+}
+function render(){
+  const list=cases.filter(c=>filter==='All'||c.category===filter).sort((a,b)=>b.createdAt-a.createdAt);
+  document.querySelector('#caseCount').textContent=cases.length+' total';
+  document.querySelector('#statCases').textContent=cases.length;
+  document.querySelector('#statVotes').textContent=cases.reduce((n,c)=>n+votes(c),0);
+  document.querySelector('#statDone').textContent=cases.filter(closed).length;
+  if(loading){document.querySelector('#feed').innerHTML='<div class="empty">Connecting to Tommy Court… 🐶</div>';return;}
+  if(apiError&&!cases.length){document.querySelector('#feed').innerHTML='<div class="empty">Tommy could not reach the shared database. Check the connection and refresh this page.</div>';return;}
+  document.querySelector('#feed').innerHTML=list.length?list.map(c=>{
+    const done=closed(c),v=votes(c),opts=voteOptions(c),voted=c.myVote,res=Object.entries(c.votes||{}).sort((a,b)=>b[1]-a[1]);
+    return `<article class="case"><div class="casehead"><span>CASE #${esc(c.id.slice(-6).toUpperCase())} · ${esc(c.alias||"Court Witness")}</span><span class="tag">${esc(c.category)}</span></div><h3>${esc(c.title)}</h3>${c.body?`<p>${esc(c.body)}</p>`:''}<div class="timerrow"><span class="timerlabel">${done?'Voting closed':'Time left to verdict'}</span><span class="timer ${done?'done':''}" data-expiry="${c.expiresAt}">${done?'VERDICT READY':fmt(c.expiresAt-now())}</span></div>${done?`<div class="results">${res.map(([name,count])=>`<div><div class="resultline"><span>${esc(name)}</span><span>${Math.round(count/(v||1)*100)}% · ${count}</span></div><div class="bar"><i style="width:${v?count/v*100:0}%"></i></div></div>`).join('')}</div><div class="verdict"><small>PEOPLE'S VERDICT · COMMUNITY VOTE</small><b>${esc(c.verdict||outcome(c))}</b><em>${esc(quoteFor(c))}</em></div><div class="verdict tommyverdict"><small>TOMMY'S INDEPENDENT VERDICT</small><b>${esc(c.tommyVerdict||"Tommy is reviewing the evidence.")}</b><em>${esc(c.tommyReason||"Tommy applies the court rulebook independently of the vote count.")}</em></div>`:`<div class="choices">${opts.map(o=>`<button class="choice ${voted===o?'selected':''}" ${voted?'disabled':''} onclick="vote('${esc(c.id)}','${esc(o)}')">${esc(o)} · ${c.votes[o]||0}</button>`).join('')}</div>`}<div class="casefoot"><span class="hint">${v} votes · ${c.comments.length} comments</span><button class="textbtn" onclick="toggleComments('${esc(c.id)}')">Discuss ↗</button></div><div class="comments ${openComments.has(c.id)?'open':''}" id="comments-${esc(c.id)}">${c.comments.map(x=>`<div class="comment"><b>${esc(x.alias||"Court Witness")}</b> · ${new Date(x.time).toLocaleString()}<br>${esc(x.text)}</div>`).join('')}<form class="commentform" onsubmit="addComment(event,'${esc(c.id)}')"><input class="field" maxlength="240" placeholder="Add a comment as your Court Alias…" required><button class="btn primary">Send</button></form></div></article>`;
+  }).join(''):'<div class="empty">No cases here yet. Tommy is bored. Submit one. 🐶</div>';
+}
+async function vote(id,choice){const c=cases.find(x=>x.id===id);if(!c||closed(c))return toast('Voting has closed. Tommy has the file.');if(c.myVote)return toast('One vote per case in this browser.');try{await apiRequest('POST','vote',{caseId:id,choice});await refreshFeed(false);toast('Vote submitted. Tommy is watching.');}catch(err){toast(err.message);}}
+function toggleComments(id){if(openComments.has(id))openComments.delete(id);else openComments.add(id);document.querySelector('#comments-'+id)?.classList.toggle('open');}
+async function addComment(e,id){e.preventDefault();const input=e.target.querySelector('input'),body=input.value.trim();if(!body)return;try{await apiRequest('POST','comment',{caseId:id,body});openComments.add(id);await refreshFeed(false);document.querySelector('#comments-'+id)?.classList.add('open');toast('Comment added as your Court Alias.');}catch(err){toast(err.message);}}
+document.querySelector('#caseForm').addEventListener('submit',async e=>{
+  e.preventDefault();const title=document.querySelector('#caseTitle').value.trim(),body=document.querySelector('#caseBody').value.trim(),category=document.querySelector('#category').value;
+  if(!title)return;if(loading||apiError)return toast('The shared court is not connected yet.');
+  const button=e.target.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Submitting…';
+  try{await apiRequest('POST','create_case',{title,body,category});e.target.reset();filter='All';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.filter==='All'));await refreshFeed(false);toast('Case submitted to the shared court. The 21-minute clock starts now.');window.scrollTo({top:document.querySelector('.sectionhead').offsetTop-80,behavior:'smooth'});}
+  catch(err){toast(err.message);}finally{button.disabled=false;button.textContent='Launch the debate ↗';}
+});
+document.querySelector('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
+function tick(){document.querySelectorAll('[data-expiry]').forEach(el=>{const left=Number(el.dataset.expiry)-now();if(left<=0){if(el.textContent!=='VERDICT READY')refreshFeed(false);el.textContent='VERDICT READY';}else el.textContent=fmt(left);});}
+document.querySelector('#quote').textContent=quotes[new Date().getDate()%quotes.length];
+(async()=>{try{await migrateLegacyCases();}catch(err){console.warn('Legacy local case migration:',err.message);}await refreshFeed();setInterval(()=>refreshFeed(false),15000);setInterval(tick,1000);})();
+</script>
+
+</script></body></html>

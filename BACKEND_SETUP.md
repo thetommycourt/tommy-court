@@ -1,38 +1,36 @@
 # Tommy Court Supabase backend
 
-This folder contains the Supabase Edge Function source downloaded from the
-`tommy-api` function in the Tommy Court Supabase project.
+This repository contains the Supabase Edge Function and a database migration reconstructed from the project's December 2026 schema exports.
 
-## Function
-- `supabase/functions/tommy-api/index.ts` — HTTP API for the debate feed,
-  case creation, voting, comments, aliases, and Tommy's rule-based verdict.
+## Files
+- `supabase/functions/tommy-api/index.ts` — HTTP API for the debate feed, case creation, voting, comments, aliases, and Tommy's rule-based verdict.
+- `supabase/migrations/20261222000000_initial_schema.sql` — creates the four application tables, observed constraints and indexes, enables RLS, and limits direct table access to the server-side service role.
+
+## Fresh-project setup
+1. Create a new Supabase project.
+2. Open **SQL Editor** and run the migration file above in that new project.
+3. Configure the Edge Function secrets listed below.
+4. Deploy `supabase/functions/tommy-api/index.ts` as the `tommy-api` Edge Function.
+5. Test the API before connecting a public frontend.
+
+**Important:** The migration is intended for a new/empty project only. It is not an upgrade script. Do not run it on the existing production database; it creates tables and will conflict with tables that already exist.
 
 ## Required Supabase environment secrets
-Configure these in Supabase Edge Function secrets settings. Never commit actual
-secret values to GitHub.
+Configure these in Supabase Edge Function secrets settings. Never commit actual secret values to GitHub.
 - `SUPABASE_URL`
 - `SUPABASE_SECRET_KEYS` (the function reads the `default` key from this JSON)
 - `SUPABASE_SERVICE_ROLE_KEY` (legacy fallback used by this source)
 
-The function uses a server-side admin key. Do not expose that key in browser
-code, screenshots, issues, or commits.
+The function uses a server-side admin key. Do not expose that key in browser code, screenshots, issues, or commits.
 
-## Behavior verified in this downloaded source
+## Behavior represented by the current backend source
 - Vote choices are `Agree` and `Disagree`.
 - Comments are rejected when the debate is not open or its expiry time has passed.
 - Comment rate limit: 8 comments per visitor per 10 minutes.
-- The source also includes case-creation limits and feed-triggered expiry/verdict handling.
+- The source includes case-creation limits and feed-triggered expiry/verdict handling.
 
-## Database setup
-The Supabase download contained `index.ts` only. It did not include migration
-files or a schema export. The function expects the existing `cases`, `votes`,
-`comments`, and `court_aliases` tables and their columns/constraints.
-
-Before deploying a fresh instance, obtain and review the actual database
-schema/migrations from Supabase. This source file alone does not create the
-database.
+## Schema reconstruction note
+The migration was assembled from exported column definitions plus the available constraints and index definitions. The exports did not include the complete RLS policy catalogue, triggers, functions, or every project-level setting. The migration therefore deliberately enables RLS and removes direct `anon`/`authenticated` table grants, but does not invent additional policies or database triggers. Review and test on a separate Supabase project before treating this as a fully reproducible deployment.
 
 ## Deployment caution
-Uploading this source to GitHub does not deploy or change the live Supabase
-function. Review and test changes before deploying. Do not redeploy merely
-because this file was added to the repository.
+Uploading source to GitHub does not deploy or change the live Supabase function. Do not redeploy production merely because this file was added to the repository.
